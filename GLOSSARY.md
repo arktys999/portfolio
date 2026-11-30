@@ -1,0 +1,51 @@
+# Portfolio
+
+A personal portfolio site that introduces a cybersecurity student and showcases their work to potential employers.
+
+## Language
+
+### Site
+
+**Home Page**:
+The single scrolling page a visitor lands on, giving the whole first impression: who the owner is and a short look at each Project.
+_Avoid_: Landing page, index, main page
+
+**Project Page**:
+The dedicated page for one Project, holding its full write-up.
+_Avoid_: Case study, detail page, post
+
+### Work
+
+**Project**:
+A hand-picked piece of the owner's work, described in the owner's own words. Projects are chosen deliberately, never imported automatically.
+_Avoid_: Repo, item, entry, work
+
+**Status**:
+Whether a Project is **Shipped** (finished and presentable) or **In Progress** (actively being worked on). Every Project has exactly one Status.
+_Avoid_: State, stage, WIP, done
+
+**Reflection**:
+The owner's own account, in their own words, of what a Project taught them and what they would do differently. Every Project has one.
+_Avoid_: Lessons learned, takeaways, retrospective
+
+**Category**:
+The kind of work a Project is: **Security**, **Game Dev** or **Photography**. Every Project has exactly one Category, chosen by what it is mainly about.
+_Avoid_: Type, tag, section, topic
+
+**Photo Series**:
+A Photography Project: a themed set of photos presented together as one gallery.
+_Avoid_: Album, shoot, collection
+
+**Sanitized**:
+A Project's write-up and images are Sanitized when they reveal nothing that identifies or exposes the owner's real infrastructure (real IPs, hostnames, credentials, live endpoints). Only Sanitized material is published.
+_Avoid_: Redacted, cleaned, scrubbed
+
+### Links
+
+**Project Link**:
+A labelled link belonging to one Project, pointing to where more of it lives (source code, a playable build, a full album, a write-up).
+_Avoid_: Resource, external link
+
+**Profile Link**:
+A link to one of the owner's own accounts elsewhere, shown once for the whole site rather than per Project.
+_Avoid_: Social link, socials

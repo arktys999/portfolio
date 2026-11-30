@@ -1,0 +1,179 @@
+---
+import { about, site } from '../data/site';
+---
+
+<section id="about" class="section about">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="path">~/</span>about</h2>
+
+    <div class="layout">
+      <div class="bio reveal">
+        {about.bio.map((paragraph) => <p>{paragraph}</p>)}
+        <a class="resume mono" href={site.resume}>&gt; download résumé (PDF)</a>
+      </div>
+
+      <div class="panels">
+        <div class="panel reveal">
+          <h3 class="mono">skills</h3>
+          {about.skills.map((group) => (
+            <div class="skill-group">
+              <h4>{group.group}</h4>
+              <ul class="chips mono">
+                {group.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div class="panel reveal">
+          <h3 class="mono">certifications</h3>
+          <ul class="list">
+            {about.certifications.map((cert) => (
+              <li>
+                <span>{cert.name}</span>
+                <span class:list={['badge mono', cert.status]}>
+                  {cert.status === 'earned' ? 'earned' : 'in progress'}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="panel reveal">
+          <h3 class="mono">education</h3>
+          <ul class="list">
+            {about.education.map((entry) => (
+              <li class="edu">
+                <span>{entry.school}</span>
+                <span class="detail">{entry.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    border-top: 1px solid var(--border);
+  }
+
+  .layout {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  @media (min-width: 56rem) {
+    .layout {
+      grid-template-columns: 1.1fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .bio p {
+    margin: 0 0 1.25rem;
+    color: var(--text-muted);
+    max-width: 38rem;
+  }
+
+  .resume {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .resume:hover {
+    text-decoration: underline;
+  }
+
+  .panels {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.4rem;
+  }
+
+  h3 {
+    margin: 0 0 1rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  h4 {
+    margin: 0 0 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  .skill-group + .skill-group {
+    margin-top: 0.9rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.78rem;
+  }
+
+  .chips li {
+    padding: 0.2rem 0.6rem;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .list li.edu {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+
+  .detail {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  .badge {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .badge.earned {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+</style>

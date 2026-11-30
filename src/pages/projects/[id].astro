@@ -1,0 +1,74 @@
+---
+// Placeholder Project Page. Milestone 2 replaces this with the full layout
+// (write-up, Reflection, images, charts, galleries).
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { CATEGORY_LABELS, STATUS_LABELS } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, category, status, links, reflectionTeaser } = project.data;
+---
+
+<Base title={title} description={reflectionTeaser}>
+  <article class="container page">
+    <a class="back mono" href="/#projects">&lt; back to projects</a>
+    <p class="meta mono">{CATEGORY_LABELS[category]} · {STATUS_LABELS[status]}</p>
+    <h1>{title}</h1>
+    <p class="notice mono">// full project page layout coming in milestone 2</p>
+    <div class="prose"><Content /></div>
+    {links.length > 0 && (
+      <ul class="links mono">
+        {links.map((link) => <li><a href={link.url}>&gt; {link.label}</a></li>)}
+      </ul>
+    )}
+  </article>
+</Base>
+
+<style>
+  .page {
+    max-width: 46rem;
+    padding-block: 4rem 6rem;
+  }
+
+  .back {
+    font-size: 0.85rem;
+    text-decoration: none;
+  }
+
+  .meta {
+    margin: 2rem 0 0.5rem;
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .notice {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .prose :global(p) {
+    color: var(--text-muted);
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+  }
+</style>

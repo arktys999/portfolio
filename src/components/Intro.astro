@@ -1,0 +1,134 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="intro">
+  <div class="container">
+    <p class="terminal mono" aria-label={`whoami: ${site.handle}, ${site.tagline}`}>
+      <span aria-hidden="true">
+        <span class="prompt">$</span> <span data-type>whoami</span><br />
+        <span class="output" data-type-output>{site.handle} — {site.tagline}</span><span class="cursor">▍</span>
+      </span>
+    </p>
+    <h1>{site.name}</h1>
+    <p class="lede">{site.intro}</p>
+    <div class="actions">
+      <a class="button primary" href="#projects">View projects</a>
+      <a class="button" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Types out the `whoami` line once. The full text is already in the HTML,
+  // so without JavaScript (or with reduced motion) it simply shows as-is.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const command = document.querySelector<HTMLElement>('[data-type]');
+  const output = document.querySelector<HTMLElement>('[data-type-output]');
+
+  if (!reduceMotion && command && output) {
+    const commandText = command.textContent ?? '';
+    const outputText = output.textContent ?? '';
+    command.textContent = '';
+    output.textContent = '';
+
+    const type = async (el: HTMLElement, text: string, delay: number) => {
+      for (const char of text) {
+        el.textContent += char;
+        await new Promise((r) => setTimeout(r, delay));
+      }
+    };
+
+    (async () => {
+      await new Promise((r) => setTimeout(r, 400));
+      await type(command, commandText, 90);
+      await new Promise((r) => setTimeout(r, 350));
+      await type(output, outputText, 22);
+    })();
+  }
+</script>
+
+<style>
+  .intro {
+    padding-block: clamp(5rem, 14vh, 9rem) 4rem;
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, var(--accent-dim), transparent 70%);
+  }
+
+  .terminal {
+    color: var(--text-muted);
+    font-size: clamp(0.85rem, 0.8rem + 0.3vw, 1rem);
+    min-height: 3.4em; /* reserve space so the page doesn't jump while typing */
+    margin: 0 0 1.5rem;
+  }
+
+  .prompt {
+    color: var(--accent);
+  }
+
+  .output {
+    color: var(--text);
+  }
+
+  .cursor {
+    color: var(--accent);
+    margin-left: 2px;
+    animation: blink 1.1s steps(1) infinite;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 1.6rem + 5vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    margin: 0 0 1.25rem;
+  }
+
+  .lede {
+    max-width: 40rem;
+    color: var(--text-muted);
+    font-size: clamp(1.05rem, 1rem + 0.3vw, 1.25rem);
+    margin: 0 0 2.25rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .button {
+    display: inline-block;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition:
+      border-color 0.2s,
+      background 0.2s,
+      transform 0.2s var(--ease);
+  }
+
+  .button:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+  }
+
+  .button.primary:hover {
+    background: #96dfba;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
+  }
+</style>

@@ -1,0 +1,86 @@
+---
+import { profileLinks, site } from '../data/site';
+---
+
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="contact reveal">
+      <h2 class="section-title"><span class="path">~/</span>contact</h2>
+      <p>{site.availability}</p>
+      <a class="email mono" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+
+    <div class="bottom">
+      <ul class="profiles mono" aria-label="Profiles elsewhere">
+        {profileLinks.map((link) => (
+          <li><a href={link.url} rel="me noopener">{link.label}</a></li>
+        ))}
+      </ul>
+      <p class="fine mono">no cookies · no tracking · © {new Date().getFullYear()} {site.name}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--border);
+    padding-block: 5rem 2.5rem;
+  }
+
+  .contact p {
+    color: var(--text-muted);
+    margin: 0 0 1rem;
+  }
+
+  .email {
+    font-size: clamp(1.2rem, 1rem + 1.5vw, 2rem);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  .email:hover {
+    border-color: var(--accent);
+  }
+
+  .bottom {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+  }
+
+  .profiles a {
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .profiles a::before {
+    content: '> ';
+    color: var(--accent);
+  }
+
+  .profiles a:hover {
+    color: var(--accent);
+  }
+
+  .fine {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+</style>
