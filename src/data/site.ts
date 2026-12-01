@@ -2,12 +2,12 @@
 // About section and footer. Anything marked TODO is placeholder text.
 
 export const site = {
-  name: 'Brady Gallagher', // TODO: your real name
+  name: 'Brady Gallagher',
   handle: 'arktys',
   // Typed out after `$ whoami` in the intro.
   tagline: 'cybersecurity student · home lab tinkerer · game dev · photographer',
   intro:
-    'This website is a portfolio of many of the projects I have made. Check them out here!',
+    'Cybersecurity student at Clark College building home labs, games and photo series. Looking for security internships.',
   email: 'hello@arktys.dev',
   // Shown above your email in the contact section.
   availability: 'TODO: e.g. Open to internships and entry-level security roles.',
