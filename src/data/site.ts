@@ -2,12 +2,12 @@
 // About section and footer. Anything marked TODO is placeholder text.
 
 export const site = {
-  name: 'Your Name', // TODO: your real name
+  name: 'Brady Gallagher', // TODO: your real name
   handle: 'arktys',
   // Typed out after `$ whoami` in the intro.
   tagline: 'cybersecurity student · home lab tinkerer · game dev · photographer',
   intro:
-    'TODO: one or two sentences on what you do and what kind of role you are looking for.',
+    'This website is a portfolio of many of the projects I have made. Check them out here!',
   email: 'hello@arktys.dev',
   // Shown above your email in the contact section.
   availability: 'TODO: e.g. Open to internships and entry-level security roles.',
@@ -26,10 +26,10 @@ export const about = {
     { group: 'Code', items: ['Python', 'Bash', 'GDScript'] },
   ],
   certifications: [
-    { name: 'TODO: CompTIA Security+', status: 'in-progress' as const },
-    { name: 'TODO: earned certification', status: 'earned' as const },
+    { name: 'CompTIA A+', status: 'earned' as const },
+    { name: 'CompTIA Security+', status: 'in-progress' as const },
   ],
-  education: [{ school: 'TODO: School name', detail: 'TODO: Degree · expected 20XX' }],
+  education: [{ school: 'Clark College', detail: 'BAS in Cybersecurity expected Spring 2027' }],
 };
 
 // Profile Links (see GLOSSARY.md): your accounts elsewhere, shown once in the footer.
