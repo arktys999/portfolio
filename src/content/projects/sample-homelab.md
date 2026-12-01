@@ -2,6 +2,7 @@
 title: 'Sample: Segmented Home Lab Network'
 category: security
 status: in-progress
+featured: 1
 date: 2026-09-01
 reflectionTeaser: 'Placeholder: the one sentence from your Reflection that makes someone want to click.'
 tags: [pfSense, VLANs, Proxmox]

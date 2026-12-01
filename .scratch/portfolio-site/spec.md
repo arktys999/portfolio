@@ -10,9 +10,10 @@ The owner wants to write most of the content themselves, add new Projects withou
 
 ## Solution
 
-A dark-themed, static personal site (see ADR 0001) that will eventually live at `arktys.dev`. It has two kinds of page:
+A dark-themed, static personal site (see ADR 0001) that will eventually live at `arktys.dev`. It has three kinds of page:
 
-- **The Home Page** (milestone 1, already built with sample content): an intro, a filterable grid of Project cards, an About section and a contact footer.
+- **The Home Page** (milestone 1): an intro, up to three Featured Projects with a "View all projects →" link to the Project Index, an About section and a contact footer.
+- **The Project Index** (milestone 1b), titled "Projects" for visitors: every Project, sorted and filterable by Category.
 - **A Project Page for each Project** (milestone 2, not yet built): the owner's full write-up, with text, images and charts mixed freely, plus their full Reflection and Project Links. A Photo Series also gets a gallery.
 
 Each Project is one hand-written Markdown file. Adding a Project means adding a file. Everything personal (name, bio, skills, certifications, education, Profile Links, contact) lives in one data file.
@@ -26,15 +27,15 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 1. As an employer, I want to see the owner's real name as the main heading, so that I can match the site to the résumé I'm holding.
 2. As an employer, I want a `$ whoami` line that types out the owner's handle and a one-line tagline, so that I immediately get a sense of who they are and that they're in security.
 3. As an employer, I want a short intro saying what the owner does and what role they want, so that I know within seconds whether they fit my opening.
-4. As an employer, I want a "View projects" button and a "Get in touch" button near the top, so that I can jump straight to what I came for.
-5. As an employer, I want Projects to come right after the intro, so that I see evidence of skill before biography.
-6. As an employer, I want Security Projects listed first by default, so that the work relevant to my role is what I see first.
+4. As an employer, I want a "View projects" button that scrolls to the Featured Projects and a "Get in touch" button near the top, so that I can jump straight to what I came for.
+5. As an employer, I want the Featured Projects right after the intro, so that I see the owner's strongest work before biography.
+6. As an employer, on the Project Index, I want Security Projects listed first by default, so that the work relevant to my role is what I see first.
 7. As an employer, I want each card to show a cover image, title, Category, Status and up to three tool tags, so that I can scan the whole body of work quickly.
 8. As an employer, I want each card to show a one-sentence teaser from the owner's Reflection, so that I hear the owner's voice and judgement, not just a list of tools.
 9. As an employer, I want In Progress Projects clearly labelled, so that a half-finished Project doesn't read as broken or abandoned.
-10. As an employer, I want In Progress Projects listed before Shipped ones within each Category, so that I see what the owner is actively doing now.
-11. As an employer, I want the newest Projects first within the same Status, so that I see the owner's current level of skill.
-12. As an employer, I want to filter Projects by Category (All, Security, Game Dev, Photography), so that I can focus on one kind of work.
+10. As an employer, on the Project Index, I want In Progress Projects listed before Shipped ones within each Category, so that I see what the owner is actively doing now.
+11. As an employer, on the Project Index, I want the newest Projects first within the same Status, so that I see the owner's current level of skill.
+12. As an employer, on the Project Index, I want to filter Projects by Category (All, Security, Game Dev, Photography), so that I can focus on one kind of work.
 13. As an employer, I want the whole card to be clickable, so that I don't have to aim for a small link.
 14. As an employer, I want an About section with a short bio, so that I understand the person behind the Projects.
 15. As an employer, I want to see the owner's skills grouped (for example Security, Tools, Code), so that I can check them against a job description.
@@ -45,7 +46,17 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 20. As an employer, I want links to the owner's accounts elsewhere (GitHub, LinkedIn, TryHackMe, itch.io, photography), so that I can see more of their activity.
 21. As an employer, I want a short line saying what the owner is open to (for example internships), so that I know whether to reach out.
 22. As an employer on a phone, I want the site to work well at mobile width, so that I can review it between meetings.
-23. As an employer, I want a sticky header with links to projects, about and contact, so that I can move around a long page.
+23. As an employer, I want a sticky header whose "projects" link opens the Project Index and whose "about" and "contact" links jump to those Home Page sections, from any page, so that I can move around the site.
+
+### Employer, browsing everything (Project Index)
+
+55. As an employer, I want the Home Page to show only the owner's chosen Featured Projects (at most three), so that my first impression is their strongest work rather than their newest.
+56. As an employer, I want a "View all projects →" link under the Featured Projects, so that I can go on to browse everything.
+57. As an employer, I want a Project Index listing every Project, so that I can see the full range of the owner's work.
+58. As an employer, I want the Project Index to open with a short line from the owner, so that it feels written rather than generated.
+59. As a recruiter, I want a link that opens the Project Index already filtered to one Category, so that I can send my hiring manager just the Security work.
+60. As an employer, I want the browser's Back button from a Project Page to return me to the Project Index with my filter still selected, so that I don't lose my place.
+61. As an employer, I want Featured Projects to look like every other card on the Project Index, so that the full list reads consistently.
 
 ### Employer, going deeper (Project Page)
 
@@ -56,7 +67,7 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 28. As an employer, I want images placed throughout the write-up, so that I can see the work, not just read about it.
 29. As an employer, I want charts drawn in the site's own colours, so that numbers (for example failed logins per day on a honeypot) are easy to read and look consistent with the site.
 30. As an employer, I want each Project's Project Links (source code, playable build, full album, write-up), so that I can verify the work myself.
-31. As an employer, I want a clear way back to the Project grid, so that I can look at another Project without losing my place.
+31. As an employer, I want an "< all projects" link back to the Project Index, so that I can look at another Project.
 32. As an employer, I want each Project Page to have a meaningful title and description, so that the tab and any shared link make sense.
 33. As an employer, I want a Photo Series to show its photos as a gallery, so that I can see the owner's eye as a photographer.
 34. As an employer, I want to open a gallery photo full screen and close it again, so that I can see detail and get back easily.
@@ -86,6 +97,11 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 52. As the owner, I want to delete the sample Projects once I've added real ones, without anything breaking, so that no placeholder content ships.
 53. As the owner, I want to preview the site locally while I write, so that I can see changes as I save.
 54. As the owner, I want the site to be understandable to me, so that I can explain how it works in an interview.
+62. As the owner, I want to make a Project Featured by giving it a slot number (1, 2 or 3) in its file, so that I control both which Projects appear on the Home Page and their order.
+63. As the owner, I want the build to fail with a clear message if two Projects claim the same Featured slot, so that I can't accidentally feature the wrong Project.
+64. As the owner, I want the Home Page to show only the Projects I've Featured, without filling empty slots automatically, so that every card there is a deliberate choice.
+65. As the owner, I want to be able to Feature an In Progress Project, so that I can show what I'm building right now.
+66. As the owner, I want to write the Project Index's one-line intro in the site data file, so that it's edited alongside the rest of my text.
 
 ## Implementation Decisions
 
@@ -100,22 +116,31 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 - Each **Project** has: title, Category, Status, start date, a Reflection teaser (one sentence, at most 140 characters), up to three tool tags, a cover image with alt text, a list of Project Links (label and URL), and a Markdown body holding the write-up and full Reflection.
 - **Category** is one of Security, Game Dev or Photography, exactly one per Project. The order Security, Game Dev, Photography is the display order.
 - **Status** is In Progress or Shipped, exactly one per Project.
+- **Featured slot:** an optional whole number from 1 to 3. No two Projects may share a slot; the build fails and names both Projects if they do. A Project of any Status may be Featured.
 - **Sort order:** by Category order first, then In Progress before Shipped, then newest start date first.
-- Site-wide data lives in one module: name, handle (`arktys`), tagline, intro, availability line, contact email, résumé path, bio paragraphs, grouped skills, certifications (each earned or in progress), education, and Profile Links.
+- Site-wide data lives in one module: name, handle (`arktys`), tagline, intro, Project Index intro line, availability line, contact email, résumé path, bio paragraphs, grouped skills, certifications (each earned or in progress), education, and Profile Links.
 - **Proposed (not yet discussed):** a Photo Series lists its gallery photos in the Project file, each with alt text and an optional caption.
 - **Proposed (not yet discussed):** a chart is declared in the Project body with a type (bar or line to start), labels, values, a title and a text summary used as its accessible description.
 
 ### Home Page (milestone 1, delivered with sample content)
 
-- Section order: intro, Projects, About, contact/footer, under a sticky header with a handle-style brand (`>arktys_`) and links to the three sections.
-- Category filters are buttons that hide non-matching cards, report their selected state to assistive technology, announce the visible count, and replay a short entry animation.
+- Section order: intro, Featured Projects, About, contact/footer, under a sticky header with a handle-style brand (`>arktys_`). The header's `projects` link goes to the Project Index; `about` and `contact` go to those Home Page sections. The links work from every page.
+- The intro's "View projects" button scrolls to the Featured Projects section.
+- The Featured Projects section shows the Featured Projects in slot order, with no filters. If fewer than three are Featured it shows only those, and if none are Featured it shows only the link. Below the cards is a "View all projects →" link to the Project Index (no count).
 - The `whoami` line types itself out once. The full text is in the HTML, so it shows as-is without JavaScript or with reduced motion.
 - Sections fade in on scroll, and are hidden only when JavaScript is running.
+
+### Project Index (milestone 1b)
+
+- Lives at `/projects/` and is titled "Projects" for visitors.
+- Shows the `~/projects` heading, the owner's one-line intro, the Category filters, then every Project in the sort order. Featured Projects get no badge or special treatment here.
+- Category filters are buttons that hide non-matching cards, report their selected state to assistive technology, announce the visible count, and replay a short entry animation.
+- The selected filter is kept in the address (for example `?category=security`). Opening such an address shows that filter already selected, and returning with the Back button restores it. An unknown category in the address falls back to All.
 
 ### Project Page (milestone 2, to build)
 
 - One page per Project, generated from the Project files.
-- Content: back link to the Project grid, Category and Status, title, the write-up with images and charts in whatever order the owner writes them, the full Reflection, and Project Links.
+- Content: an "< all projects" link to the Project Index, Category and Status, title, the write-up with images and charts in whatever order the owner writes them, the full Reflection, and Project Links.
 - A Photo Series adds a gallery whose photos open full screen (a lightbox) and close with a button, the Escape key or a click outside. Keyboard focus is trapped while it's open and returns to the photo afterwards.
 - Charts are drawn from numbers in the Project file, in the site's colours, and stay sharp at any size. **Proposed:** they are drawn when the site is built rather than in the browser, so they work without JavaScript and add no charting library.
 - A screenshot of a chart can be used instead, as an ordinary image.
@@ -139,8 +164,13 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 - **One test seam: the built site in a real browser.** Tests build the site against a small set of test Projects, serve the output, and drive it with Playwright, checking only what a visitor sees and does. There are no unit tests of internal pieces (for example the sort function); their behaviour is covered through the page, so the tests survive refactoring.
 - A good test describes visitor-visible behaviour: "clicking Game Dev shows only Game Dev cards", not "the function sets `hidden`".
 - **Behaviours to cover:**
-  - Home Page card order follows the sort rules.
+  - The Home Page shows exactly the Featured Projects, in slot order, and the "View all projects →" link opens the Project Index.
+  - With one Featured Project, the Home Page shows one card; with none, it shows only the link.
+  - Two Projects claiming the same Featured slot fails the build with an error naming both.
+  - Project Index card order follows the sort rules, and Featured Projects appear there like any other.
   - Each Category filter shows only matching Projects, All restores them, and the selected state and count announcement are correct.
+  - Opening `/projects/?category=…` shows that filter selected; an unknown category shows All; Back from a Project Page restores the filter.
+  - The header's `projects` link opens the Project Index from the Home Page and from a Project Page.
   - With JavaScript disabled and with reduced motion emulated, the full `whoami` text and all Projects are visible.
   - Each Project gets a Project Page showing its Category, Status, write-up, Reflection, images, charts and Project Links.
   - A chart has a text alternative.
@@ -163,7 +193,8 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 ## Further Notes
 
 - **Already delivered (milestone 1):** user stories 1–23 and 37–41, 43–44, 50–51 and 53 are built and committed with sample content. The build succeeds, and the layout was checked in screenshots at desktop and mobile widths. The filter, typing and scroll behaviours have not yet been checked in an interactive browser; the browser tests above should cover them first.
+- **Milestone 1b (Featured Projects and the Project Index):** stories 55–66 and the revised stories 4–6, 10–12, 23 and 31. This was decided in a second grilling session after milestone 1 was built, and moves the filters from the Home Page to the Project Index.
 - **Remaining work** is milestone 2 (stories 24–36 and 42, plus 45–49 as they apply to write-ups) and the first test suite.
-- Vocabulary follows `GLOSSARY.md`: Home Page, Project Page, Project, Status, Category, Reflection, Photo Series, Sanitized, Project Link, Profile Link.
+- Vocabulary follows `GLOSSARY.md`: Home Page, Project Index, Project Page, Project, Featured Project, Status, Category, Reflection, Photo Series, Sanitized, Project Link, Profile Link. "Projects Page" and "overview page" are on the glossary's avoid list.
 - The owner wants to learn while building. Agents should explain their choices and leave clearly bounded pieces for the owner to write themselves where reasonable.
 - Before launch, the owner must replace every TODO in the site data, add the public résumé, set real Profile Links and Project Links, and remove the sample Projects.

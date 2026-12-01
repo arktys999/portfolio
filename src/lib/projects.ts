@@ -21,6 +21,27 @@ export const STATUS_LABELS: Record<Status, string> = {
 type Project = CollectionEntry<'projects'>;
 
 /**
+ * The Featured Projects, in slot order (1, 2, 3). Fails the build if two
+ * Projects claim the same slot, naming both.
+ */
+export function getFeatured(projects: Project[]): Project[] {
+  const featured = projects.filter((p) => p.data.featured !== undefined);
+  const bySlot = new Map<number, Project>();
+  for (const project of featured) {
+    const slot = project.data.featured!;
+    const existing = bySlot.get(slot);
+    if (existing) {
+      throw new Error(
+        `Featured slot ${slot} is claimed by both "${existing.id}" and "${project.id}". ` +
+          'Give each Featured Project a different slot (1, 2 or 3).',
+      );
+    }
+    bySlot.set(slot, project);
+  }
+  return featured.sort((a, b) => a.data.featured! - b.data.featured!);
+}
+
+/**
  * Category order first (Security leads), then In Progress before Shipped,
  * then newest first.
  */

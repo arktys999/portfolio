@@ -8,6 +8,8 @@ export const site = {
   tagline: 'cybersecurity student · home lab tinkerer · game dev · photographer',
   intro:
     'Cybersecurity student at Clark College building home labs, games and photo series. Looking for security internships.',
+  // One line under the heading on the Project Index (the "Projects" page).
+  projectIndexIntro: "TODO: e.g. Everything I've built, broken and photographed.",
   email: 'hello@arktys.dev',
   // Shown above your email in the contact section.
   availability: 'TODO: e.g. Open to internships and entry-level security roles.',

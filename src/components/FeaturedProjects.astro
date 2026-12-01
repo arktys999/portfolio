@@ -1,0 +1,55 @@
+---
+// Home Page section: the Featured Projects, in the slot order you set,
+// followed by a link to the Project Index.
+import { getCollection } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import { getFeatured } from '../lib/projects';
+
+const featured = getFeatured(await getCollection('projects'));
+---
+
+<section id="featured" class="section">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="path">~/</span>featured</h2>
+
+    {featured.length > 0 && (
+      <ul class="grid">
+        {featured.map((project) => (
+          <li class="reveal">
+            <ProjectCard project={project} />
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <a class="view-all mono reveal" href="/projects/">View all projects →</a>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0 0 2.5rem;
+    padding: 0;
+  }
+
+  .view-all {
+    display: inline-block;
+    padding: 0.6rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition:
+      border-color 0.2s,
+      background 0.2s;
+  }
+
+  .view-all:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+  }
+</style>

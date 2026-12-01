@@ -13,6 +13,9 @@ const projects = defineCollection({
       title: z.string(),
       category: z.enum(CATEGORIES),
       status: z.enum(STATUSES),
+      // Optional. 1, 2 or 3 makes this a Featured Project in that slot on the
+      // Home Page. Two Projects can't share a slot (checked in lib/projects.ts).
+      featured: z.number().int().min(1).max(3).optional(),
       // When the Project started; newer Projects sort first.
       date: z.coerce.date(),
       // One sentence from your Reflection, shown on the card.

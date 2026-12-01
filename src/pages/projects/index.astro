@@ -1,0 +1,33 @@
+---
+// The Project Index (see GLOSSARY.md): every Project, filterable by Category.
+// Visitors see it titled "Projects".
+import Base from '../../layouts/Base.astro';
+import ProjectGrid from '../../components/ProjectGrid.astro';
+import { site } from '../../data/site';
+---
+
+<Base title="Projects" description={site.projectIndexIntro}>
+  <section class="section index">
+    <div class="container">
+      <h1 class="section-title reveal"><span class="path">~/</span>projects</h1>
+      <p class="intro reveal">{site.projectIndexIntro}</p>
+      <ProjectGrid />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .index {
+    padding-top: 4rem;
+  }
+
+  .section-title {
+    margin-bottom: 0.75rem;
+  }
+
+  .intro {
+    margin: 0 0 2rem;
+    max-width: 40rem;
+    color: var(--text-muted);
+  }
+</style>

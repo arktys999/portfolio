@@ -7,18 +7,26 @@ A personal portfolio site that introduces a cybersecurity student and showcases 
 ### Site
 
 **Home Page**:
-The single scrolling page a visitor lands on, giving the whole first impression: who the owner is and a short look at each Project.
+The single scrolling page a visitor lands on, giving the whole first impression: who the owner is and a short look at the Featured Projects.
 _Avoid_: Landing page, index, main page
+
+**Project Index**:
+The page listing every Project, where visitors can browse and filter all of the owner's work. Visitors see it titled simply "Projects".
+_Avoid_: Projects Page, archive, resource page, all projects
 
 **Project Page**:
 The dedicated page for one Project, holding its full write-up.
-_Avoid_: Case study, detail page, post
+_Avoid_: Case study, detail page, overview page, post
 
 ### Work
 
 **Project**:
 A hand-picked piece of the owner's work, described in the owner's own words. Projects are chosen deliberately, never imported automatically.
 _Avoid_: Repo, item, entry, work
+
+**Featured Project**:
+A Project the owner has deliberately chosen to show on the Home Page, in one of three numbered slots that set its position there. Being Featured is the owner's choice, never derived from date or Status.
+_Avoid_: Top project, highlight, pinned
 
 **Status**:
 Whether a Project is **Shipped** (finished and presentable) or **In Progress** (actively being worked on). Every Project has exactly one Status.
