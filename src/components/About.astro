@@ -1,5 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { about, site } from '../data/site';
+
+// The Profile Photo is whichever profile.* file is in src/content/homepage/assets/.
+// If there isn't one, no photo is shown.
+const photos = import.meta.glob<ImageMetadata>('../content/homepage/assets/profile.{jpg,jpeg,png,webp}', {
+  eager: true,
+  import: 'default',
+});
+const profilePhoto = Object.values(photos)[0];
 ---
 
 <section id="about" class="section about">
@@ -8,6 +18,17 @@ import { about, site } from '../data/site';
 
     <div class="layout">
       <div class="bio reveal">
+        {profilePhoto && (
+          <div class="identity">
+            <div class="photo-ring">
+              <Image class="photo" src={profilePhoto} alt={about.profilePhotoAlt} width={240} height={240} />
+            </div>
+            <p class="who mono">
+              <span class="name">{site.name}</span>
+              <span class="handle">@{site.handle}</span>
+            </p>
+          </div>
+        )}
         {about.bio.map((paragraph) => <p>{paragraph}</p>)}
         <a class="resume mono" href={site.resume}>&gt; download résumé (PDF)</a>
       </div>
@@ -70,6 +91,46 @@ import { about, site } from '../data/site';
       grid-template-columns: 1.1fr 1fr;
       gap: 4rem;
     }
+  }
+
+  /* Profile Photo: a circle inside a thin mint ring, with a faint glow. */
+  .identity {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .photo-ring {
+    flex-shrink: 0;
+    padding: 4px;
+    border: 1.5px solid rgb(125 211 168 / 0.7);
+    border-radius: 50%;
+    box-shadow: 0 0 28px -6px rgb(125 211 168 / 0.35);
+  }
+
+  .photo-ring :global(.photo) {
+    width: clamp(5.5rem, 4.5rem + 4vw, 7.5rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  .who {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0;
+  }
+
+  .who .name {
+    color: var(--text);
+    font-weight: 600;
+  }
+
+  .who .handle {
+    color: var(--accent);
+    font-size: 0.85rem;
   }
 
   .bio p {

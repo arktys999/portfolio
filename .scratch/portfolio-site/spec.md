@@ -31,7 +31,7 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 5. As an employer, I want the Featured Projects right after the intro, so that I see the owner's strongest work before biography.
 6. As an employer, on the Project Index, I want Security Projects listed first by default, so that the work relevant to my role is what I see first.
 7. As an employer, I want each card to show a cover image, title, Category, Status and up to three tool tags, so that I can scan the whole body of work quickly.
-8. As an employer, I want each card to show a one-sentence teaser from the owner's Reflection, so that I hear the owner's voice and judgement, not just a list of tools.
+8. As an employer, I want each card to show a one-sentence teaser from the owner's Reflection (when the Project has one), so that I hear the owner's voice and judgement, not just a list of tools.
 9. As an employer, I want In Progress Projects clearly labelled, so that a half-finished Project doesn't read as broken or abandoned.
 10. As an employer, on the Project Index, I want In Progress Projects listed before Shipped ones within each Category, so that I see what the owner is actively doing now.
 11. As an employer, on the Project Index, I want the newest Projects first within the same Status, so that I see the owner's current level of skill.
@@ -63,7 +63,7 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 24. As an employer, I want each Project to have its own page, so that I can read about the one that interests me in depth.
 25. As an employer, I want the Project Page to show the Project's Category and Status, so that I keep context after clicking through.
 26. As an employer, I want the owner's full write-up explaining what they built or did and why, so that I can judge their technical depth.
-27. As an employer, I want the full Reflection on every Project Page, so that I can see how the owner learns from their work.
+27. As an employer, I want the full Reflection on every Shipped Project's Project Page, highlighted so it stands out from the other sections, so that I can see how the owner learns from their work.
 28. As an employer, I want images placed throughout the write-up, so that I can see the work, not just read about it.
 29. As an employer, I want charts drawn in the site's own colours, so that numbers (for example failed logins per day on a honeypot) are easy to read and look consistent with the site.
 30. As an employer, I want each Project's Project Links (source code, playable build, full album, write-up), so that I can verify the work myself.
@@ -87,7 +87,7 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 ### Owner, maintaining the site
 
 44. As the owner, I want to add a Project by creating one Markdown file, so that I never have to edit layout code to publish work.
-45. As the owner, I want the build to fail with a clear message if a Project file is missing a required field, uses an unknown Category or Status, has more than three tags, or has an overlong Reflection teaser, so that mistakes never reach the live site.
+45. As the owner, I want the build to fail with a clear message if a Project file is missing a required field, uses an unknown Category or Status, has more than three tags, has an overlong Reflection teaser, is Shipped without a Reflection teaser or `## Reflection` section, or has an image without alt text, so that mistakes never reach the live site.
 46. As the owner, I want to put images into my write-up with a single line, so that writing stays simple.
 47. As the owner, I want to add a chart by typing its numbers into my Project file, so that I don't need a separate charting tool.
 48. As the owner, I want to drop in a screenshot of a chart instead if I already have one, so that I'm not forced to retype data.
@@ -103,6 +103,18 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 65. As the owner, I want to be able to Feature an In Progress Project, so that I can show what I'm building right now.
 66. As the owner, I want to write the Project Index's one-line intro in the site data file, so that it's edited alongside the rest of my text.
 
+### Profile Photo and Project Page writing
+
+67. As an employer, I want to see the owner's Profile Photo beside their bio, so that I can put a face to the work.
+68. As the owner, I want to add my Profile Photo by dropping one square image into the Home Page's assets folder, so that I never edit code to change it.
+69. As the owner, I want the About section to show no photo (and no broken image) until I add one, so that the site works before I've chosen a picture.
+70. As the owner, I want each Project to live in its own folder with an `assets/` folder for its cover and images, so that everything belonging to a Project sits together.
+71. As the owner, I want to choose my own `##` sections for each Project, so that a game, a lab and a Photo Series can each be written the way that suits them.
+72. As the owner, I want an In Progress Project to need no Reflection or Reflection teaser yet, so that I can publish work I've only just started.
+73. As the owner, I want to put an image anywhere in any section with one line, with an optional caption, so that I can show my Setup or illustrate my Reflection.
+74. As an employer, I want an "On this page" list on longer Project Pages, so that I can jump straight to the section I care about.
+75. As a privacy-conscious owner, I want location and device metadata removed from every image I publish, so that a photo never reveals where I live.
+
 ## Implementation Decisions
 
 ### Architecture (see ADR 0001)
@@ -113,12 +125,15 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 
 ### Content model
 
-- Each **Project** has: title, Category, Status, start date, a Reflection teaser (one sentence, at most 140 characters), up to three tool tags, a cover image with alt text, a list of Project Links (label and URL), and a Markdown body holding the write-up and full Reflection.
+- Each **Project** has: title, Category, Status, start date, a Reflection teaser (one sentence, at most 140 characters), up to three tool tags, a cover image with alt text, a list of Project Links (label and URL), and a Markdown body holding the write-up.
+- **Each Project is a folder**: the Markdown file plus an `assets/` folder holding its cover and every image in the write-up. The folder name is the Project's address.
+- **Shipped Projects** must have a Reflection teaser and a `## Reflection` section; the build fails if either is missing. **In Progress Projects** may have neither; a card with no teaser shows no quote line.
 - **Category** is one of Security, Game Dev or Photography, exactly one per Project. The order Security, Game Dev, Photography is the display order.
 - **Status** is In Progress or Shipped, exactly one per Project.
 - **Featured slot:** an optional whole number from 1 to 3. No two Projects may share a slot; the build fails and names both Projects if they do. A Project of any Status may be Featured.
 - **Sort order:** by Category order first, then In Progress before Shipped, then newest start date first.
-- Site-wide data lives in one module: name, handle (`arktys`), tagline, intro, Project Index intro line, availability line, contact email, résumé path, bio paragraphs, grouped skills, certifications (each earned or in progress), education, and Profile Links.
+- Site-wide data lives in one module: name, handle (`arktys`), tagline, intro, Project Index intro line, availability line, contact email, résumé path, bio paragraphs, grouped skills, certifications (each earned or in progress), education, Profile Photo alt text, and Profile Links.
+- **Profile Photo**: one square image named `profile` (jpg, png or webp) in the Home Page's assets folder (outside any Project). It shows beside the bio in the About section as a circle with a thin mint ring. If the file is absent, no photo is shown.
 - **Proposed (not yet discussed):** a Photo Series lists its gallery photos in the Project file, each with alt text and an optional caption.
 - **Proposed (not yet discussed):** a chart is declared in the Project body with a type (bar or line to start), labels, values, a title and a text summary used as its accessible description.
 
@@ -140,7 +155,11 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 ### Project Page (milestone 2, to build)
 
 - One page per Project, generated from the Project files.
-- Content: an "< all projects" link to the Project Index, Category and Status, title, the write-up with images and charts in whatever order the owner writes them, the full Reflection, and Project Links.
+- Content: an "< all projects" link to the Project Index, Category and Status, title, the write-up, and Project Links.
+- **The write-up is the Project's Markdown as written.** Sections are whatever `##` headings the owner chooses, in the owner's order; none are fixed. Each `##` heading and the text under it forms one section.
+- A section headed exactly **Reflection** is highlighted (mint left border, slightly raised background). Other sections look alike.
+- An **"On this page"** list is generated from the `##` headings when there are three or more. It sits beside the text on wide screens and above it on phones.
+- **Images** can appear anywhere in any section, one line each. Every image must have alt text (the build fails otherwise) and may have an optional caption, shown beneath it.
 - A Photo Series adds a gallery whose photos open full screen (a lightbox) and close with a button, the Escape key or a click outside. Keyboard focus is trapped while it's open and returns to the photo afterwards.
 - Charts are drawn from numbers in the Project file, in the site's colours, and stay sharp at any size. **Proposed:** they are drawn when the site is built rather than in the browser, so they work without JavaScript and add no charting library.
 - A screenshot of a chart can be used instead, as an ordinary image.
@@ -158,6 +177,7 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 - The public résumé has no phone number or street address.
 - Contact is `hello@arktys.dev`, forwarding to the owner's real inbox through the registrar.
 - Security Project material must be Sanitized before publishing: no real IPs, hostnames, credentials or live endpoints, and screenshots cropped or blurred as needed.
+- **Every image goes through the image optimiser**, which strips location and device metadata. Images are stored with the content (a Project's `assets/` folder, or the Home Page's assets folder for the Profile Photo) and never in the public folder, whose files are served untouched.
 
 ## Testing Decisions
 
@@ -175,6 +195,11 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
   - Each Project gets a Project Page showing its Category, Status, write-up, Reflection, images, charts and Project Links.
   - A chart has a text alternative.
   - A Photo Series gallery opens full screen, closes with Escape, and returns focus to the photo.
+  - A Project Page shows the owner's `##` sections in order; a Reflection section is highlighted; the "On this page" list appears with three or more sections and not with fewer.
+  - An image with a caption renders the caption beneath it; an image without alt text fails the build.
+  - A Shipped Project without a Reflection teaser or `## Reflection` section fails the build; an In Progress Project without them builds, and its card has no quote line.
+  - The About section shows the Profile Photo when the file exists and nothing when it doesn't.
+  - Published images carry no location metadata.
   - A Project file with a missing field, unknown Category or too many tags fails the build with an error naming the problem.
 - **Test Projects** are kept separate from the owner's real content, so deleting sample or real Projects never breaks the tests.
 - **Prior art:** none. The repo has no tests yet, so this spec introduces the first.
@@ -193,8 +218,9 @@ The look is a modern dark minimal base with small terminal touches. It feels ali
 ## Further Notes
 
 - **Already delivered (milestone 1):** user stories 1–23 and 37–41, 43–44, 50–51 and 53 are built and committed with sample content. The build succeeds, and the layout was checked in screenshots at desktop and mobile widths. The filter, typing and scroll behaviours have not yet been checked in an interactive browser; the browser tests above should cover them first.
-- **Milestone 1b (Featured Projects and the Project Index):** stories 55–66 and the revised stories 4–6, 10–12, 23 and 31. This was decided in a second grilling session after milestone 1 was built, and moves the filters from the Home Page to the Project Index.
-- **Remaining work** is milestone 2 (stories 24–36 and 42, plus 45–49 as they apply to write-ups) and the first test suite.
-- Vocabulary follows `GLOSSARY.md`: Home Page, Project Index, Project Page, Project, Featured Project, Status, Category, Reflection, Photo Series, Sanitized, Project Link, Profile Link. "Projects Page" and "overview page" are on the glossary's avoid list.
+- **Milestone 1b (Featured Projects and the Project Index):** stories 55–66 and the revised stories 4–6, 10–12, 23 and 31. This was decided in a second grilling session after milestone 1 was built, and moves the filters from the Home Page to the Project Index. **Built.**
+- **Milestone 1c (Profile Photo and the Project Page write-up):** stories 67–75 and the revised stories 8, 27 and 45. Decided in a third grilling session; it delivers the Project Page layout part of milestone 2. **Built.**
+- **Remaining work** is the rest of milestone 2 (charts: stories 29, 42, 47–48; the Photo Series gallery: stories 33–35) and the first test suite. How charts are written and how a Photo Series lists its photos are still undecided.
+- Vocabulary follows `GLOSSARY.md`: Home Page, Project Index, Project Page, Project, Featured Project, Status, Category, Reflection, Photo Series, Sanitized, Project Link, Profile Link, Profile Photo. "Projects Page" and "overview page" are on the glossary's avoid list.
 - The owner wants to learn while building. Agents should explain their choices and leave clearly bounded pieces for the owner to write themselves where reasonable.
 - Before launch, the owner must replace every TODO in the site data, add the public résumé, set real Profile Links and Project Links, and remove the sample Projects.

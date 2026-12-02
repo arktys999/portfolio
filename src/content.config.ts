@@ -1,32 +1,46 @@
 // Defines what a Project is (see GLOSSARY.md).
-// Every file in src/content/projects/ must match this shape, or the build fails
-// and tells you which field is wrong.
+// Each Project is a folder in src/content/projects/ holding an index.md and
+// an assets/ folder for its cover and images. The folder name becomes its
+// address: src/content/projects/homelab/ → /projects/homelab/.
+// Every index.md must match this shape, or the build fails and tells you
+// which field is wrong.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { CATEGORIES, STATUSES } from './lib/projects';
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({
+    pattern: '*/index.md',
+    base: './src/content/projects',
+    // "homelab/index.md" → "homelab"
+    generateId: ({ entry }) => entry.replace(/\/index\.md$/, ''),
+  }),
   schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      category: z.enum(CATEGORIES),
-      status: z.enum(STATUSES),
-      // Optional. 1, 2 or 3 makes this a Featured Project in that slot on the
-      // Home Page. Two Projects can't share a slot (checked in lib/projects.ts).
-      featured: z.number().int().min(1).max(3).optional(),
-      // When the Project started; newer Projects sort first.
-      date: z.coerce.date(),
-      // One sentence from your Reflection, shown on the card.
-      reflectionTeaser: z.string().max(140),
-      tags: z.array(z.string()).max(3).default([]),
-      cover: image(),
-      coverAlt: z.string(),
-      links: z
-        .array(z.object({ label: z.string(), url: z.string() }))
-        .default([]),
-    }),
+    z
+      .object({
+        title: z.string(),
+        category: z.enum(CATEGORIES),
+        status: z.enum(STATUSES),
+        // Optional. 1, 2 or 3 makes this a Featured Project in that slot on the
+        // Home Page. Two Projects can't share a slot (checked in lib/projects.ts).
+        featured: z.number().int().min(1).max(3).optional(),
+        // When the Project started; newer Projects sort first.
+        date: z.coerce.date(),
+        // One sentence from your Reflection, shown on the card.
+        // Required once a Project is Shipped; optional while In Progress.
+        reflectionTeaser: z.string().max(140).optional(),
+        tags: z.array(z.string()).max(3).default([]),
+        cover: image(),
+        coverAlt: z.string(),
+        links: z
+          .array(z.object({ label: z.string(), url: z.string() }))
+          .default([]),
+      })
+      .refine((p) => p.status !== 'shipped' || p.reflectionTeaser, {
+        message: 'Shipped Projects need a reflectionTeaser (one sentence from your Reflection).',
+        path: ['reflectionTeaser'],
+      }),
 });
 
 export const collections = { projects };

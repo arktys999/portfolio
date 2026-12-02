@@ -29,7 +29,7 @@ const { title, category, status, reflectionTeaser, tags, cover, coverAlt } = pro
            entire card is clickable but screen readers hear one link. -->
       <a href={`/projects/${project.id}/`}>{title}</a>
     </h3>
-    <p class="teaser">“{reflectionTeaser}”</p>
+    {reflectionTeaser ? <p class="teaser">“{reflectionTeaser}”</p> : <div class="spacer" />}
     {tags.length > 0 && (
       <ul class="tags mono" aria-label="Tools">
         {tags.map((tag) => <li>{tag}</li>)}
@@ -144,6 +144,11 @@ const { title, category, status, reflectionTeaser, tags, cover, coverAlt } = pro
     color: var(--text-muted);
     font-size: 0.95rem;
     font-style: italic;
+    flex: 1;
+  }
+
+  /* Keeps tags at the bottom of the card when there's no teaser. */
+  .spacer {
     flex: 1;
   }
 

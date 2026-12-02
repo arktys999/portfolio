@@ -1,39 +1,91 @@
 ---
-// Placeholder Project Page. Milestone 2 replaces this with the full layout
-// (write-up, Reflection, images, charts, galleries).
+// Project Page: one Project's write-up, rendered from its index.md.
+// Sections are whatever `##` headings you write. A "## Reflection" section
+// is highlighted, and 3+ sections get an "On this page" list.
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { CATEGORY_LABELS, STATUS_LABELS } from '../../lib/projects';
+import { CATEGORY_LABELS, STATUS_LABELS, assertProjectComplete } from '../../lib/projects';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
+  projects.forEach(assertProjectComplete);
   return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 const { title, category, status, links, reflectionTeaser } = project.data;
+
+const sections = headings.filter((h) => h.depth === 2);
+const showContents = sections.length >= 3;
 ---
 
 <Base title={title} description={reflectionTeaser}>
-  <article class="container page">
-    <a class="back mono" href="/projects/">&lt; all projects</a>
-    <p class="meta mono">{CATEGORY_LABELS[category]} · {STATUS_LABELS[status]}</p>
-    <h1>{title}</h1>
-    <p class="notice mono">// full project page layout coming in milestone 2</p>
-    <div class="prose"><Content /></div>
-    {links.length > 0 && (
-      <ul class="links mono">
-        {links.map((link) => <li><a href={link.url}>&gt; {link.label}</a></li>)}
-      </ul>
+  <article class="container page" class:list={{ 'has-contents': showContents }}>
+    <header class="page-header">
+      <a class="back mono" href="/projects/">&lt; all projects</a>
+      <p class="meta mono">
+        <span>{CATEGORY_LABELS[category]}</span>
+        <span class:list={['status', status]}>{STATUS_LABELS[status]}</span>
+      </p>
+      <h1>{title}</h1>
+    </header>
+
+    {showContents && (
+      <nav class="contents mono" aria-label="On this page">
+        <p class="contents-title">on this page</p>
+        <ul>
+          {sections.map((s) => (
+            <li><a href={`#${s.slug}`}>{s.text}</a></li>
+          ))}
+        </ul>
+      </nav>
     )}
+
+    <div class="write-up">
+      <Content />
+
+      {links.length > 0 && (
+        <ul class="links mono" aria-label="Project links">
+          {links.map((link) => <li><a href={link.url}>&gt; {link.label}</a></li>)}
+        </ul>
+      )}
+    </div>
   </article>
 </Base>
 
 <style>
   .page {
-    max-width: 46rem;
     padding-block: 4rem 6rem;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(0, 46rem);
+    justify-content: center;
+  }
+
+  /* Wide screens: "On this page" sits beside the text and stays in view. */
+  @media (min-width: 64rem) {
+    .page.has-contents {
+      grid-template-columns: minmax(0, 46rem) 14rem;
+      column-gap: 4rem;
+    }
+
+    .page.has-contents .page-header {
+      grid-column: 1 / -1;
+    }
+
+    .page.has-contents .contents {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      position: sticky;
+      top: 6rem;
+    }
+
+    .page.has-contents .write-up {
+      grid-column: 1;
+      grid-row: 2;
+    }
   }
 
   .back {
@@ -42,6 +94,8 @@ const { title, category, status, links, reflectionTeaser } = project.data;
   }
 
   .meta {
+    display: flex;
+    gap: 1.25rem;
     margin: 2rem 0 0.5rem;
     color: var(--accent);
     font-size: 0.8rem;
@@ -49,26 +103,181 @@ const { title, category, status, links, reflectionTeaser } = project.data;
     letter-spacing: 0.06em;
   }
 
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--text-muted);
+  }
+
+  .status::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .status.in-progress {
+    color: var(--accent);
+  }
+
   h1 {
-    margin: 0 0 1rem;
+    margin: 0;
     font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
     line-height: 1.1;
     letter-spacing: -0.03em;
   }
 
-  .notice {
+  /* On this page */
+  .contents {
+    font-size: 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    background: var(--surface);
+  }
+
+  .contents-title {
+    margin: 0 0 0.6rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .contents ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .contents a {
     color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  .contents a::before {
+    content: '> ';
+    color: var(--accent);
+  }
+
+  .contents a:hover {
+    color: var(--accent);
+  }
+
+  /* The write-up itself (rendered from Markdown) */
+  .write-up {
+    color: var(--text-muted);
+  }
+
+  .write-up :global(p),
+  .write-up :global(li) {
+    max-width: 68ch;
+  }
+
+  .write-up :global(.write-up-section) {
+    margin-top: 2.75rem;
+  }
+
+  .write-up :global(h2) {
+    margin: 0 0 1rem;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    font-weight: 600;
+    scroll-margin-top: 6rem;
+  }
+
+  .write-up :global(h2)::before {
+    content: '## ';
+    color: var(--accent);
+    opacity: 0.6;
+  }
+
+  .write-up :global(h3) {
+    margin: 2rem 0 0.75rem;
+    color: var(--text);
+    font-size: 1.1rem;
+  }
+
+  .write-up :global(strong) {
+    color: var(--text);
+  }
+
+  .write-up :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.88em;
+    padding: 0.1em 0.35em;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .write-up :global(pre) {
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
     font-size: 0.85rem;
   }
 
-  .prose :global(p) {
-    color: var(--text-muted);
+  .write-up :global(pre code) {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .write-up :global(blockquote) {
+    margin: 1.5rem 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+    font-style: italic;
+  }
+
+  .write-up :global(img) {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-block: 1.5rem;
+  }
+
+  .write-up :global(figure) {
+    margin: 1.75rem 0;
+  }
+
+  .write-up :global(figure img) {
+    margin: 0;
+  }
+
+  .write-up :global(figcaption) {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  /* The Reflection section stands out: it's what employers read most. */
+  .write-up :global(.reflection) {
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: var(--radius);
+  }
+
+  .write-up :global(.reflection p:last-child) {
+    margin-bottom: 0;
   }
 
   .links {
     list-style: none;
-    padding: 0;
+    margin: 3rem 0 0;
+    padding: 1.5rem 0 0;
+    border-top: 1px solid var(--border);
     display: flex;
+    flex-wrap: wrap;
     gap: 1.5rem;
   }
 </style>

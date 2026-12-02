@@ -33,7 +33,7 @@ Whether a Project is **Shipped** (finished and presentable) or **In Progress** (
 _Avoid_: State, stage, WIP, done
 
 **Reflection**:
-The owner's own account, in their own words, of what a Project taught them and what they would do differently. Every Project has one.
+The owner's own account, in their own words, of what a Project taught them and what they would do differently. Every Shipped Project has one; an In Progress Project may not have one yet.
 _Avoid_: Lessons learned, takeaways, retrospective
 
 **Category**:
@@ -45,7 +45,7 @@ A Photography Project: a themed set of photos presented together as one gallery.
 _Avoid_: Album, shoot, collection
 
 **Sanitized**:
-A Project's write-up and images are Sanitized when they reveal nothing that identifies or exposes the owner's real infrastructure (real IPs, hostnames, credentials, live endpoints). Only Sanitized material is published.
+A Project's write-up and images are Sanitized when they reveal nothing that identifies or exposes the owner's real infrastructure (real IPs, hostnames, credentials, live endpoints) and no image carries location or device metadata. Only Sanitized material is published.
 _Avoid_: Redacted, cleaned, scrubbed
 
 ### Links
@@ -53,6 +53,10 @@ _Avoid_: Redacted, cleaned, scrubbed
 **Project Link**:
 A labelled link belonging to one Project, pointing to where more of it lives (source code, a playable build, a full album, a write-up).
 _Avoid_: Resource, external link
+
+**Profile Photo**:
+The single picture of the owner shown alongside their bio.
+_Avoid_: Avatar, headshot, pfp, profile picture
 
 **Profile Link**:
 A link to one of the owner's own accounts elsewhere, shown once for the whole site rather than per Project.

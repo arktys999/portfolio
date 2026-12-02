@@ -21,6 +21,20 @@ export const STATUS_LABELS: Record<Status, string> = {
 type Project = CollectionEntry<'projects'>;
 
 /**
+ * Fails the build if a Shipped Project has no `## Reflection` section.
+ * (The Reflection teaser is checked by the schema in content.config.ts.)
+ */
+export function assertProjectComplete(project: Project): void {
+  if (project.data.status !== 'shipped') return;
+  if (!/^##\s+Reflection\s*$/im.test(project.body ?? '')) {
+    throw new Error(
+      `"${project.id}" is Shipped but has no "## Reflection" section. ` +
+        'Add one, or set its status to in-progress.',
+    );
+  }
+}
+
+/**
  * The Featured Projects, in slot order (1, 2, 3). Fails the build if two
  * Projects claim the same slot, naming both.
  */

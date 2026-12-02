@@ -29,9 +29,13 @@ export const about = {
   ],
   certifications: [
     { name: 'CompTIA A+', status: 'earned' as const },
-    { name: 'CompTIA Security+', status: 'in-progress' as const },
+    { name: 'CompTIA Network+', status: 'in-progress' as const },
+    { name: 'CompTIA Security+', status: 'in-progress' as const }
   ],
   education: [{ school: 'Clark College', detail: 'BAS in Cybersecurity expected Spring 2027' }],
+  // Your Profile Photo: put a square image named profile.jpg (or .png / .webp)
+  // in src/content/homepage/assets/. No file there means no photo is shown.
+  profilePhotoAlt: 'TODO: e.g. Portrait of Brady smiling outdoors',
 };
 
 // Profile Links (see GLOSSARY.md): your accounts elsewhere, shown once in the footer.
