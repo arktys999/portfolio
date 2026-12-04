@@ -3,9 +3,10 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { about, site } from '../data/site';
 
-// The Profile Photo is whichever profile.* file is in src/content/homepage/assets/.
+// The Profile Photo is whichever profile.* file is in src/content/homepage/assets/
+// (`@content` is src/content; see astro.config.mjs).
 // If there isn't one, no photo is shown.
-const photos = import.meta.glob<ImageMetadata>('../content/homepage/assets/profile.{jpg,jpeg,png,webp}', {
+const photos = import.meta.glob<ImageMetadata>('@content/homepage/assets/profile.{jpg,jpeg,png,webp}', {
   eager: true,
   import: 'default',
 });
