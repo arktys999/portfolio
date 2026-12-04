@@ -3,6 +3,7 @@
 
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import sharp from 'sharp';
 import { parse as parseYaml } from 'yaml';
 
 /** Visit every node in a tree, depth first. */
@@ -102,12 +103,20 @@ function readGallery(code, filePath, firstLine) {
  * photos in a lightbox instead.
  */
 export function remarkGallery() {
-  return (tree, file) => {
-    let galleryNumber = 0;
+  return async (tree, file) => {
+    const blocks = [];
     walk(tree, (node, parent) => {
-      if (node.type !== 'code' || node.lang !== 'gallery') return;
-      galleryNumber += 1;
+      if (node.type === 'code' && node.lang === 'gallery') blocks.push({ node, parent });
+    });
+
+    for (const [index, { node, parent }] of blocks.entries()) {
+      const galleryNumber = index + 1;
       const photos = readGallery(node.value, file.path, galleryFenceLine(file.path, galleryNumber));
+      // Never ask for a copy wider than the photo itself, or the page would
+      // claim a size the file doesn't have.
+      for (const p of photos) p.width = file.path && (await photoWidth(resolve(dirname(file.path), p.src)));
+      const upTo = (max, p) => Math.min(max, p.width || max);
+      const sizes = (p, ...maxes) => [...new Set(maxes.map((max) => upTo(max, p)))];
       const id = (kind, i) => `gallery-${galleryNumber}-${kind}-${i + 1}`;
       const wrap = (i) => (i + photos.length) % photos.length;
 
@@ -119,8 +128,8 @@ export function remarkGallery() {
             el('a', { className: ['gallery-link'], href: `#${id('photo', i)}` }, [
               photo(p.src, p.alt, {
                 className: ['gallery-thumb'],
-                width: 800,
-                widths: [400, 800],
+                width: upTo(800, p),
+                widths: sizes(p, 400, 800),
                 sizes: '(min-width: 56rem) 15rem, (min-width: 36rem) 50vw, 100vw',
                 loading: 'lazy',
                 decoding: 'async',
@@ -139,8 +148,8 @@ export function remarkGallery() {
           el('figure', { className: ['gallery-view-figure'] }, [
             photo(p.src, p.alt, {
               className: ['gallery-full'],
-              width: 2400,
-              widths: [1200, 2400],
+              width: upTo(2400, p),
+              widths: sizes(p, 1200, 2400),
               sizes: '100vw',
               loading: 'lazy',
               decoding: 'async',
@@ -158,8 +167,18 @@ export function remarkGallery() {
 
       const gallery = el('div', { className: ['gallery'] }, [grid, ...views]);
       parent.children.splice(parent.children.indexOf(node), 1, gallery);
-    });
+    }
   };
+}
+
+/** A photo's width as shown (after any rotation stored in the file). */
+async function photoWidth(path) {
+  try {
+    const meta = await sharp(path).metadata();
+    return meta.autoOrient?.width ?? meta.width;
+  } catch {
+    return undefined; // Astro reports unreadable images itself
+  }
 }
 
 /**
