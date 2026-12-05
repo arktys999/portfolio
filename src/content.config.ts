@@ -12,7 +12,8 @@ import { CATEGORIES, STATUSES } from './lib/projects';
 const projects = defineCollection({
   loader: glob({
     pattern: '*/index.md',
-    base: './src/content/projects',
+    // The tests swap in their own Projects through PORTFOLIO_CONTENT_DIR.
+    base: `${process.env.PORTFOLIO_CONTENT_DIR ?? './src/content'}/projects`,
     // "homelab/index.md" → "homelab"
     generateId: ({ entry }) => entry.replace(/\/index\.md$/, ''),
   }),
