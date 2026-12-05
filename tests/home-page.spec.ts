@@ -37,12 +37,21 @@ test('the About section shows the Profile Photo with its alt text', async ({ pag
   await expect(page.locator('#about').getByRole('img', { name: about.profilePhotoAlt })).toBeVisible();
 });
 
+test('the About section shows the Handle; the header shows the Display Name', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#about')).toContainText(`${site.name}@${site.handle}`);
+  await expect(page.getByRole('banner').getByRole('link', { name: `${site.name}, home` })).toHaveText(
+    `>${site.displayName}_`,
+  );
+  await expect(page).toHaveTitle(`${site.name} · ${site.displayName}`);
+});
+
 test.describe('with JavaScript disabled', () => {
   test.use({ javaScriptEnabled: false });
 
   test('the full whoami text and every Project are visible', async ({ page }) => {
     await page.goto('/');
-    await expect(page.locator('.terminal')).toContainText(`${site.handle} — ${site.tagline}`);
+    await expect(page.locator('.terminal')).toContainText(`${site.displayName} — ${site.tagline}`);
     await expect(featuredTitles(page)).toHaveCount(3);
     await expect(page.locator('#featured article').first()).toHaveCSS('opacity', '1');
 
@@ -61,7 +70,7 @@ test.describe('with reduced motion', () => {
   test('the full whoami text shows straight away and every Project is visible', async ({ page }) => {
     await page.goto('/');
     // No typing animation: the whole line is there immediately.
-    await expect(page.locator('[data-type-output]')).toHaveText(`${site.handle} — ${site.tagline}`, { timeout: 500 });
+    await expect(page.locator('[data-type-output]')).toHaveText(`${site.displayName} — ${site.tagline}`, { timeout: 500 });
     await expect(page.locator('#featured li').first()).toHaveCSS('opacity', '1');
 
     await page.goto('/projects/');
