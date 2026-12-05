@@ -4,10 +4,10 @@ import { site } from '../data/site';
 
 <section class="intro">
   <div class="container">
-    <p class="terminal mono" aria-label={`whoami: ${site.handle}, ${site.tagline}`}>
+    <p class="terminal mono" aria-label={`whoami: ${site.displayName}, ${site.tagline}`}>
       <span aria-hidden="true">
         <span class="prompt">$</span> <span data-type>whoami</span><br />
-        <span class="output" data-type-output>{site.handle} — {site.tagline}</span><span class="cursor">▍</span>
+        <span class="output" data-type-output>{site.displayName} — {site.tagline}</span><span class="cursor">▍</span>
       </span>
     </p>
     <h1>{site.name}</h1>

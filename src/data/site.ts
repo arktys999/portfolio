@@ -2,8 +2,12 @@
 // About section and footer. Anything marked TODO is placeholder text.
 
 export const site = {
+  // Your Name (real name): the big heading, the footer and tab titles.
   name: 'Brady Gallagher',
-  handle: 'arktys',
+  // Your Display Name: the name the site goes by (header logo, whoami line).
+  displayName: 'arktys',
+  // Your Handle: your account name elsewhere, shown as @arktys999 in About.
+  handle: 'arktys999',
   // Typed out after `$ whoami` in the intro.
   tagline: 'cybersecurity student · home lab tinkerer · game dev · photographer',
   intro:

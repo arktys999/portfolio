@@ -4,6 +4,20 @@ A personal portfolio site that introduces a cybersecurity student and showcases 
 
 ## Language
 
+### Owner
+
+**Name**:
+The owner's real name, used wherever an employer needs to know who they are.
+_Avoid_: Full name, real name
+
+**Display Name**:
+The name the site goes by: "arktys". Written lowercase in terminal-styled spots and "Arktys" in sentences.
+_Avoid_: Nickname, alias, username
+
+**Handle**:
+The owner's account name on other platforms, "arktys999", written with an @. Shown once, alongside the owner's Name in the About section.
+_Avoid_: Username, tag, gamertag
+
 ### Site
 
 **Home Page**:
