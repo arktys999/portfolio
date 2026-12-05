@@ -41,8 +41,12 @@ The kind of work a Project is: **Security**, **Game Dev** or **Photography**. Ev
 _Avoid_: Type, tag, section, topic
 
 **Photo Series**:
-A Photography Project: a themed set of photos presented together as one gallery.
+A Photography Project: a themed set of photos, usually presented as a Gallery.
 _Avoid_: Album, shoot, collection
+
+**Gallery**:
+A set of photos placed together on a Project Page, any of which can be opened full screen and stepped through. Any Project can contain one; a Photo Series usually does.
+_Avoid_: Carousel, slideshow, album, lightbox
 
 **Sanitized**:
 A Project's write-up and images are Sanitized when they reveal nothing that identifies or exposes the owner's real infrastructure (real IPs, hostnames, credentials, live endpoints) and no image carries location or device metadata. Only Sanitized material is published.

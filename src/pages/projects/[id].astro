@@ -1,10 +1,12 @@
 ---
 // Project Page: one Project's write-up, rendered from its index.md.
 // Sections are whatever `##` headings you write. A "## Reflection" section
-// is highlighted, and 3+ sections get an "On this page" list.
+// is highlighted, and 3+ sections get an "On this page" list. A ```gallery
+// block becomes a Gallery (see src/lib/markdown-plugins.mjs).
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { CATEGORY_LABELS, STATUS_LABELS, assertProjectComplete } from '../../lib/projects';
+import '../../styles/gallery.css';
 
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
@@ -53,6 +55,10 @@ const showContents = sections.length >= 3;
     </div>
   </article>
 </Base>
+
+<script>
+  import '../../scripts/gallery';
+</script>
 
 <style>
   .page {
