@@ -1,7 +1,7 @@
 ---
 title: 'Sample: 2D Platformer Jam Game'
 category: game-dev
-status: shipped
+status: completed
 featured: 2
 date: 2026-04-15
 reflectionTeaser: 'Placeholder: what building this game taught you, in one sentence.'
@@ -17,7 +17,7 @@ links:
 
 ## Overview
 
-Sample Shipped Project. Replace this with your own game.
+Sample Completed Project. Replace this with your own game.
 
 ## Setup
 

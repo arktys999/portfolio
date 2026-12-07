@@ -5,7 +5,8 @@
 // block becomes a Gallery (see src/lib/markdown-plugins.mjs).
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { CATEGORY_LABELS, STATUS_LABELS, assertProjectComplete } from '../../lib/projects';
+import { CATEGORY_LABELS, assertProjectComplete } from '../../lib/projects';
+import StatusBadge from '../../components/StatusBadge.astro';
 import '../../styles/gallery.css';
 
 export async function getStaticPaths() {
@@ -28,7 +29,7 @@ const showContents = sections.length >= 3;
       <a class="back mono" href="/projects/">&lt; all projects</a>
       <p class="meta mono">
         <span>{CATEGORY_LABELS[category]}</span>
-        <span class:list={['status', status]}>{STATUS_LABELS[status]}</span>
+        <StatusBadge status={status} />
       </p>
       <h1>{title}</h1>
     </header>
@@ -107,25 +108,6 @@ const showContents = sections.length >= 3;
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-  }
-
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--text-muted);
-  }
-
-  .status::before {
-    content: '';
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  .status.in-progress {
-    color: var(--accent);
   }
 
   h1 {

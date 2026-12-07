@@ -20,7 +20,7 @@ test('cards are ordered by Category, then In Progress first, then newest first, 
   await expect(visibleTitles(page)).toHaveText(ALL);
 });
 
-test('a Shipped card shows its Reflection teaser; an In Progress card has no quote line', async ({ page }) => {
+test('a Completed card shows its Reflection teaser; an In Progress card has no quote line', async ({ page }) => {
   await page.goto('/projects/');
   const card = (title: string) => page.locator('article', { has: page.getByRole('link', { name: title }) });
   await expect(card('Test Scanner')).toContainText('“Scanner teaser sentence.”');

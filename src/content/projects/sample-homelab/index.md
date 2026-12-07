@@ -24,4 +24,4 @@ Describe your lab environment here. Remember everything must be Sanitized: place
 
 ## Next steps
 
-What you plan to do next. Once this Project is Shipped, add a `## Reflection` section and a `reflectionTeaser`.
+What you plan to do next. Once this Project is Completed, add a `## Reflection` section and a `reflectionTeaser`.

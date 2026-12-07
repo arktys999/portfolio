@@ -29,7 +29,7 @@ const projects = defineCollection({
         // When the Project started; newer Projects sort first.
         date: z.coerce.date(),
         // One sentence from your Reflection, shown on the card.
-        // Required once a Project is Shipped; optional while In Progress.
+        // Required once a Project is Completed; optional while In Progress.
         reflectionTeaser: z.string().max(140).optional(),
         tags: z.array(z.string()).max(3).default([]),
         cover: image(),
@@ -38,8 +38,8 @@ const projects = defineCollection({
           .array(z.object({ label: z.string(), url: z.string() }))
           .default([]),
       })
-      .refine((p) => p.status !== 'shipped' || p.reflectionTeaser, {
-        message: 'Shipped Projects need a reflectionTeaser (one sentence from your Reflection).',
+      .refine((p) => p.status !== 'completed' || p.reflectionTeaser, {
+        message: 'Completed Projects need a reflectionTeaser (one sentence from your Reflection).',
         path: ['reflectionTeaser'],
       }),
 });

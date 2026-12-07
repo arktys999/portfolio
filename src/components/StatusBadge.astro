@@ -1,0 +1,50 @@
+---
+// A Project's Status, shown the same way on cards and Project Pages.
+// Completed: mint with a ✓. In Progress: amber with a pulsing dot.
+import type { Status } from '../lib/projects';
+import { STATUS_LABELS } from '../lib/projects';
+
+interface Props {
+  status: Status;
+}
+
+const { status } = Astro.props;
+---
+
+<span class:list={['status', status]}>{STATUS_LABELS[status]}</span>
+
+<style>
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .status.completed {
+    color: var(--accent);
+  }
+
+  .status.completed::before {
+    content: '✓';
+    font-weight: 700;
+  }
+
+  .status.in-progress {
+    color: var(--progress);
+  }
+
+  .status.in-progress::before {
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.3;
+    }
+  }
+</style>
