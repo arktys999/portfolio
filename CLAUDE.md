@@ -4,7 +4,7 @@
 
 ### Issue tracker
 
-Issues and specs are GitHub issues in Arktys999/portfolio, managed with the `gh` CLI. Work closes through pull requests. See `docs/agents/issue-tracker.md`.
+Issues and specs are GitHub issues in arktys999/portfolio, managed with the `gh` CLI. Work closes through pull requests. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
