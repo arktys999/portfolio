@@ -18,7 +18,7 @@ For this project I chose to experiment with wireless security and penetration te
 
 Wireless security is increadibly important. You don't want an attacker inside your network. From inside a network, an attacker can discover openings for a potential movment and privilage escilation. Also they can learn more about the individual systems inside the corporate network enabling many other types of attacks. Through this project, I will explore wireless security through capturing WPA2 four way handshake packets. I also hope to demonstrate why it is crucial to have a highly complex wifi passphrase.
 
-**[Skip to lab](http://localhost:4321/projects/cbas371-project/#mic-retrival)**
+**[Skip to lab](#capturing-the-handshake)**
 
 **Quick Note:** I had full permission to test this network.
 
