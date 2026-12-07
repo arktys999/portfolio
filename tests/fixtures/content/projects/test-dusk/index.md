@@ -1,7 +1,7 @@
 ---
 title: Test Dusk Series
 category: photography
-status: shipped
+status: completed
 featured: 3
 date: 2026-04-01
 reflectionTeaser: Dusk teaser sentence.

@@ -1,7 +1,7 @@
 ---
 title: 'WPA2 Security Investigation'
 category: security
-status: shipped
+status: completed
 date: 2026-05-12
 reflectionTeaser: 'A real project for a course final. Investigates WPA2 handshakes and passphrase cracking.'
 tags: [hashcat, aircrack-ng, wireless security]

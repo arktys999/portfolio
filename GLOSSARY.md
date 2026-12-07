@@ -43,11 +43,11 @@ A Project the owner has deliberately chosen to show on the Home Page, in one of 
 _Avoid_: Top project, highlight, pinned
 
 **Status**:
-Whether a Project is **Shipped** (finished and presentable) or **In Progress** (actively being worked on). Every Project has exactly one Status.
-_Avoid_: State, stage, WIP, done
+Whether a Project is **Completed** (finished and presentable) or **In Progress** (actively being worked on). Every Project has exactly one Status.
+_Avoid_: State, stage, WIP, done, Shipped
 
 **Reflection**:
-The owner's own account, in their own words, of what a Project taught them and what they would do differently. Every Shipped Project has one; an In Progress Project may not have one yet.
+The owner's own account, in their own words, of what a Project taught them and what they would do differently. Every Completed Project has one; an In Progress Project may not have one yet.
 _Avoid_: Lessons learned, takeaways, retrospective
 
 **Category**:

@@ -51,23 +51,23 @@ test('without a Profile Photo file, the About section shows no photo', async ({ 
 test.describe('mistakes that fail the build', () => {
   test('two Projects claiming the same Featured slot', () => {
     const build = buildSite('duplicate-slot', (content) =>
-      content.editProject('test-scanner', (md) => md.replace('status: shipped', 'status: shipped\nfeatured: 1')),
+      content.editProject('test-scanner', (md) => md.replace('status: completed', 'status: completed\nfeatured: 1')),
     );
     expectFailure(build, 'Featured slot 1 is claimed by both', '"test-platformer"', '"test-scanner"');
   });
 
-  test('a Shipped Project without a Reflection teaser', () => {
+  test('a Completed Project without a Reflection teaser', () => {
     const build = buildSite('no-teaser', (content) =>
       content.editProject('test-scanner', (md) => md.replace(/^reflectionTeaser: .*\n/m, '')),
     );
-    expectFailure(build, 'Shipped Projects need a reflectionTeaser');
+    expectFailure(build, 'Completed Projects need a reflectionTeaser');
   });
 
-  test('a Shipped Project without a ## Reflection section', () => {
+  test('a Completed Project without a ## Reflection section', () => {
     const build = buildSite('no-reflection', (content) =>
       content.editProject('test-scanner', (md) => md.replace(/## Reflection[\s\S]*$/, '')),
     );
-    expectFailure(build, '"test-scanner" is Shipped but has no "## Reflection" section');
+    expectFailure(build, '"test-scanner" is Completed but has no "## Reflection" section');
   });
 
   test('an image without alt text', () => {

@@ -1,7 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import { CATEGORY_LABELS, STATUS_LABELS } from '../lib/projects';
+import { CATEGORY_LABELS } from '../lib/projects';
+import StatusBadge from './StatusBadge.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -22,7 +23,7 @@ const { title, category, status, reflectionTeaser, tags, cover, coverAlt } = pro
   <div class="body">
     <div class="meta mono">
       <span class="category">{CATEGORY_LABELS[category]}</span>
-      <span class:list={['status', status]}>{STATUS_LABELS[status]}</span>
+      <StatusBadge status={status} />
     </div>
     <h3>
       <!-- The ::after on this link stretches over the whole card, so the
@@ -89,29 +90,6 @@ const { title, category, status, reflectionTeaser, tags, cover, coverAlt } = pro
     color: var(--accent);
   }
 
-  .status {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    color: var(--text-muted);
-  }
-
-  .status::before {
-    content: '';
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: currentColor;
-  }
-
-  .status.in-progress {
-    color: var(--accent);
-  }
-
-  .status.in-progress::before {
-    animation: pulse 2s ease-in-out infinite;
-  }
-
   h3 {
     margin: 0;
     font-size: 1.2rem;
@@ -167,11 +145,5 @@ const { title, category, status, reflectionTeaser, tags, cover, coverAlt } = pro
     border: 1px solid var(--border);
     border-radius: 999px;
     color: var(--text-muted);
-  }
-
-  @keyframes pulse {
-    50% {
-      opacity: 0.3;
-    }
   }
 </style>

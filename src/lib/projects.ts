@@ -2,7 +2,7 @@ import type { CollectionEntry } from 'astro:content';
 
 // Order matters: this is the order Categories appear in, Security first.
 export const CATEGORIES = ['security', 'game-dev', 'photography'] as const;
-export const STATUSES = ['in-progress', 'shipped'] as const;
+export const STATUSES = ['in-progress', 'completed'] as const;
 
 export type Category = (typeof CATEGORIES)[number];
 export type Status = (typeof STATUSES)[number];
@@ -15,20 +15,20 @@ export const CATEGORY_LABELS: Record<Category, string> = {
 
 export const STATUS_LABELS: Record<Status, string> = {
   'in-progress': 'In Progress',
-  shipped: 'Shipped',
+  completed: 'Completed',
 };
 
 type Project = CollectionEntry<'projects'>;
 
 /**
- * Fails the build if a Shipped Project has no `## Reflection` section.
+ * Fails the build if a Completed Project has no `## Reflection` section.
  * (The Reflection teaser is checked by the schema in content.config.ts.)
  */
 export function assertProjectComplete(project: Project): void {
-  if (project.data.status !== 'shipped') return;
+  if (project.data.status !== 'completed') return;
   if (!/^##\s+Reflection\s*$/im.test(project.body ?? '')) {
     throw new Error(
-      `"${project.id}" is Shipped but has no "## Reflection" section. ` +
+      `"${project.id}" is Completed but has no "## Reflection" section. ` +
         'Add one, or set its status to in-progress.',
     );
   }
@@ -56,7 +56,7 @@ export function getFeatured(projects: Project[]): Project[] {
 }
 
 /**
- * Category order first (Security leads), then In Progress before Shipped,
+ * Category order first (Security leads), then In Progress before Completed,
  * then newest first.
  */
 export function sortProjects(projects: Project[]): Project[] {

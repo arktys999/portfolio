@@ -1,7 +1,7 @@
 ---
 title: 'Sample: CTF Web Challenge Write-up'
 category: security
-status: shipped
+status: completed
 date: 2026-03-10
 reflectionTeaser: 'Placeholder: a Security Project that is not Featured, so it only appears on the Project Index.'
 tags: [Burp Suite, SQLi]
@@ -14,7 +14,7 @@ links:
 
 ## Overview
 
-Sample Shipped Project that is not Featured. It appears on the Project Index but not on the Home Page.
+Sample Completed Project that is not Featured. It appears on the Project Index but not on the Home Page.
 
 ## Reflection
 

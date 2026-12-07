@@ -8,6 +8,7 @@
   --text-muted: #9aa4b0;
   --accent: #7dd3a8; /* mint */
   --accent-dim: rgb(125 211 168 / 0.12);
+  --progress: #f2c46d; /* amber: In Progress */
 
   --font-sans: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
