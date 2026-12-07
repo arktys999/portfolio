@@ -33,12 +33,6 @@ This project requires Node.js 22.23.4 or higher.
 
 You can **download Node.js** here: https://nodejs.org/en/download
 
-Once you have npm, run the following command to install astro:
-
-```
-npm install astro
-```
-
 ### Step 2: Download Project Files
 
 ```
