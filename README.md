@@ -6,10 +6,10 @@ Welcome to my portfolio project.
 
 The goal of this project is to build a website that keeps track of all my personal projects. My goal for the website is to:
 
-- Hold all my projectshow 
+- Hold all my projects
 - Demonstrate what I've learned
 - Reminisce on personal progress
-- Learn how to code with AI using [Matt Pococks's skills](https://github.com/mattpocock/skills) (thanks Matt!)
+- Learn how to code with AI using [Matt Pocock's skills](https://github.com/mattpocock/skills) (thanks Matt!)
 
 ## 📚 About Project Pages
 
@@ -29,27 +29,29 @@ This website is not currently live. Therefore, in order to see it, you must run 
 
 ### Step 1: Download Dependencies
 
-This project requires npm and Astro.
+This project requires Node.js 22.23.4 or higher.
 
-You can **dowload npm** here: https://nodejs.org/en/download
+You can **download Node.js** here: https://nodejs.org/en/download
 
 Once you have npm, run the following command to install astro:
 
 ```
-$ npm install astro
+npm install astro
 ```
 
 ### Step 2: Download Project Files
 
 ```
-$ git clone
+git clone https://github.com/arktys999/portfolio.git
+cd portfolio
+npm install
+npm run build
 ```
 
 ### Step 3: Run Locally
 The following command hosts a local preview of the website. You can visit it at `http://localhost:4321/`
 
 ```
-npm run build
 npm run preview
 ```
 
