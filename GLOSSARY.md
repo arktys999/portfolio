@@ -54,6 +54,10 @@ _Avoid_: Lessons learned, takeaways, retrospective
 The kind of work a Project is: **Security**, **Game Dev** or **Photography**. Every Project has exactly one Category, chosen by what it is mainly about.
 _Avoid_: Type, tag, section, topic
 
+**Cover**:
+The single image that stands for a Project wherever it is listed. Every Project has exactly one.
+_Avoid_: Thumbnail, hero, banner
+
 **Photo Series**:
 A Photography Project: a themed set of photos, usually presented as a Gallery.
 _Avoid_: Album, shoot, collection
