@@ -18,7 +18,7 @@ links:
 
 For this project I chose to experiment with wireless security and penetration test a real wifi network. My goal was to learn more about the WPA and WPA2 4 way handshake and attempt to crack a real WPA2 network. I wanted to look into this project because I was very interested in how WPA2 verifies the Pre Shared Key without ever directly transmitting it. Also, I wanted to explore hybrid password cracking attacks with hashcat. As a result, this project helped me understand the WPA2 4 way handshake and gave me more in depth knowledge on hybrid brute force attacks with hashcat.
 
-Wireless security is incredibly important. You don't want an attacker inside your network. From inside a network, an attacker can discover openings for potential movement and privilege escalation. Also, they can learn more about the individual systems inside the corporate network enabling many other types of attacks. Through this project, I will explore wireless security through capturing WPA2 four way handshake packets using the Aircrack suit. I also hope to demonstrate why it is crucial to have a highly complex wifi passphrase.
+Wireless security is incredibly important. You don't want an attacker inside your network. From inside a network, an attacker can discover openings for potential movement and privilege escalation. Also, they can learn more about the individual systems inside the corporate network enabling many other types of attacks. Through this project, I will explore wireless security through capturing WPA2 four way handshake packets using the Aircrack-ng suite. I also hope to demonstrate why it is crucial to have a highly complex wifi passphrase.
 
 **[Skip to lab](#capturing-the-handshake)**
 
@@ -48,17 +48,17 @@ The attack is made possible by the MIC. When you are sniffing the packets from t
 
 ## Capturing the Handshake
 
-The first step is to put a wifi interface into monitor mode. You can do this using airmon-ng from the Aircrack suit, however I ran into errors because airmon-ng saw the NetworkManager process open. I had this open because I had a different wifi interface (wlan0) connected to the wifi and I didn't want the connection to close. Here is a screenshot of the commands I ran to manually configure wlan1 into monitor mode:
+The first step is to put a wifi interface into monitor mode. You can do this using airmon-ng from the Aircrack-ng suite, however I ran into errors because airmon-ng saw the NetworkManager process open. I had this open because I had a different wifi interface (wlan0) connected to the wifi and I didn't want the connection to close. Here is a screenshot of the commands I ran to manually configure wlan1 into monitor mode:
 
 ![A picture of the bash commands ran to set wlan1 to monitor mode](./assets/monitor-mode.png "Setting wlan1 to monitor mode.")
 
-After I put the interface into monitor mode, I needed to get the target network's information including the channel, BSSID (AP MAC) and it's ESSID (network name). The network channel is very important because the network interface needs to monitor a specific channel to effectively and reliably capture the handshake packets. To get this information, I used a tool called airdump-ng which is part of the Aircrack suit. Airdump-ng will scan for nearby networks and display it's information. Below is a picture using airdump to find the target network:
+After I put the interface into monitor mode, I needed to get the target network's information including the channel, BSSID (AP MAC) and it's ESSID (network name). The network channel is very important because the network interface needs to monitor a specific channel to effectively and reliably capture the handshake packets. To get this information, I used a tool called airodump-ng which is part of the Aircrack-ng suite. Airodump-ng will scan for nearby networks and display it's information. Below is a picture using airodump to find the target network:
 
 ![A picture of the bash command to dump local wireless networks](./assets/airdump-channel.png "Finding target network's channel.")
 
-Using airdump-ng, I found the channel, BSSID, and the ESSID of the target network. Then, I used airdump-ng again to monitor for 4 way handshake frames from target network and save them to a .cap file. During this step there are two options. I could have waited for a device to reconnect to the network. Then I could capture the frames when the device reauthenticated. However there is a faster way that forces reauthentication. Using a deauthentication method allowed me to deauthenticate the devices on the target network. I used airplay-ng to target all MACs connected to the AP and send a deauthentication attack to them. This caused them to be forced to reauthenticate to the network.
+Using airodump-ng, I found the channel, BSSID, and the ESSID of the target network. Then, I used airodump-ng again to monitor for 4 way handshake frames from target network and save them to a .cap file. During this step there are two options. I could have waited for a device to reconnect to the network. Then I could capture the frames when the device reauthenticated. However there is a faster way that forces reauthentication. Using a deauthentication method allowed me to deauthenticate the devices on the target network. I used aireplay-ng to target all MACs connected to the AP and send a deauthentication attack to them. This caused them to be forced to reauthenticate to the network.
 
-![A picture of the bash command to deauthenticate devices connected to the AP](./assets/airplay-deauth.png "Using airplay-ng to deauthenticate devices connected to the AP.")
+![A picture of the bash command to deauthenticate devices connected to the AP](./assets/airplay-deauth.png "Using aireplay-ng to deauthenticate devices connected to the AP.")
 
 Here is the photo of me capturing the packets when the devices try to reauthenticate to the AP. I could see the MAC addresses of the devices as they tried to reconnect to the network. Naturally, I took note of all the Organizationally Unique Identifiers (OUI) and saved them to a notepad. Because of this, I was able to get a basic idea of the types of devices connected to the network without being connected to the wireless network at all. Here are some of the devices that were on the network:
 
@@ -68,9 +68,9 @@ Here is the photo of me capturing the packets when the devices try to reauthenti
 - Smart thermostat
 - Potential desktop computers
 
-Here is a picture of airdump-ng capturing the devices trying to re-authenticate and saving it to a .cap file:
+Here is a picture of airodump-ng capturing the devices trying to re-authenticate and saving it to a .cap file:
 
-![A picture of the bash command to dump local wireless networks](./assets/handshake-capture.png "Using airdump-ng to monitor for 4 way handshake frames.")
+![A picture of the bash command to dump local wireless networks](./assets/handshake-capture.png "Using airodump-ng to monitor for 4 way handshake frames.")
 
 ## Hashcat
 
@@ -100,7 +100,7 @@ Moreover, I think dictionary attacks allow for very efficient brute force attack
 
 Wireless networking interests me a lot. I enjoy learning and going in-depth about networking concepts. Transport protocols and the way sessions are established are definitely some of the areas I am most interested in. In addition, I enjoy learning ways to exploit the technologies we use everyday. Every new exploit gives me a better understanding of the technology. 
 
-Aside from that, I want to peruse penetration testing knowledge for a future job. Therefore, learning different ways networks can be exploited, breached, and explored helps me get closer to my professional goal.
+Aside from that, I want to pursue penetration testing knowledge for a future job. Therefore, learning different ways networks can be exploited, breached, and explored helps me get closer to my professional goal.
 
 ## Reflection
 
