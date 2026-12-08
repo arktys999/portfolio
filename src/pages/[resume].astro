@@ -1,0 +1,303 @@
+---
+// The Public Résumé template (see GLOSSARY.md), printed to public/resume.pdf
+// by `npm run resume`. It is NOT part of the published site: a normal build
+// makes no page from this file. It only exists when PORTFOLIO_RESUME=1, at
+// /resume-template/. Content lives in src/data/resume.ts and src/data/site.ts.
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
+import { getCollection } from 'astro:content';
+import { about, profileLinks, site } from '../data/site';
+import { resume } from '../data/resume';
+
+export function getStaticPaths() {
+  return process.env.PORTFOLIO_RESUME === '1' ? [{ params: { resume: 'resume-template' } }] : [];
+}
+
+const all = await getCollection('projects');
+const projects = resume.projects.map((entry) => {
+  const project = all.find((p) => p.id === entry.id);
+  if (!project) {
+    throw new Error(
+      `The résumé lists a Project "${entry.id}", but there's no src/content/projects/${entry.id}/. ` +
+        'Check the id in src/data/resume.ts.',
+    );
+  }
+  return { ...entry, title: project.data.title, tags: project.data.tags, url: new URL(`/projects/${entry.id}/`, Astro.site).href };
+});
+
+const siteUrl = Astro.site!.href;
+const shortUrl = (url: string) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const contacts = [
+  { text: site.email, href: `mailto:${site.email}` },
+  { text: shortUrl(siteUrl), href: siteUrl },
+  ...profileLinks.map((link) =>
+    link.url === '#' ? { text: `${link.label}: TODO`, href: undefined } : { text: shortUrl(link.url), href: link.url },
+  ),
+];
+const certStatus = { earned: 'earned', 'in-progress': 'in progress' } as const;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Résumé · {site.name}</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <header>
+      <p class="prompt mono">{site.displayName}@portfolio:~$ whoami</p>
+      <h1>{site.name}</h1>
+      <p class="tagline">{site.tagline}</p>
+      <ul class="contacts mono">
+        {contacts.map((c) => <li>{c.href ? <a href={c.href}>{c.text}</a> : c.text}</li>)}
+      </ul>
+    </header>
+
+    <section>
+      <h2><span class="caret" aria-hidden="true">&gt;</span> Education</h2>
+      {about.education.map((e) => (
+        <div class="entry">
+          <div class="entry-head">
+            <h3>{e.school}</h3>
+          </div>
+          <p>{e.detail}</p>
+        </div>
+      ))}
+    </section>
+
+    {projects.length > 0 && (
+      <section>
+        <h2><span class="caret" aria-hidden="true">&gt;</span> Projects</h2>
+        {projects.map((p) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3><a href={p.url}>{p.title}</a></h3>
+              {p.tags.length > 0 && <span class="meta mono">{p.tags.join(' · ')}</span>}
+            </div>
+            <ul class="bullets">{p.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+    )}
+
+    {resume.experience.length > 0 && (
+      <section>
+        <h2><span class="caret" aria-hidden="true">&gt;</span> Experience</h2>
+        {resume.experience.map((x) => (
+          <div class="entry">
+            <div class="entry-head">
+              <h3>{x.role}<span class="org"> · {x.organization}</span></h3>
+              <span class="meta mono">{x.dates}</span>
+            </div>
+            <ul class="bullets">{x.bullets.map((b) => <li>{b}</li>)}</ul>
+          </div>
+        ))}
+      </section>
+    )}
+
+    <section>
+      <h2><span class="caret" aria-hidden="true">&gt;</span> Skills &amp; Certifications</h2>
+      <dl class="skills">
+        {about.skills.map((s) => (
+          <div>
+            <dt>{s.group}</dt>
+            <dd>{s.items.join(', ')}</dd>
+          </div>
+        ))}
+        <div>
+          <dt>Certifications</dt>
+          <dd>
+            {about.certifications.map((c, i) => (
+              <>
+                {i > 0 && ', '}
+                {c.name} <span class:list={['cert mono', c.status]}>({certStatus[c.status]})</span>
+              </>
+            ))}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  /* The site's look on paper: same fonts, a darker mint that reads on white. */
+  :root {
+    --ink: #161b22;
+    --muted: #57606a;
+    --rule: #d8dee4;
+    --mint: #1a7f52;
+    --amber: #9a6700;
+    --font-sans: 'Inter Variable', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  }
+
+  @page {
+    size: Letter;
+    margin: 0.5in 0.6in;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: white;
+  }
+
+  body {
+    margin: 0 auto;
+    max-width: 7.3in;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+
+  @media screen {
+    body {
+      padding: 0.5in 0;
+    }
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  header {
+    padding-bottom: 0.12in;
+    border-bottom: 1.5px solid var(--mint);
+  }
+
+  .prompt {
+    margin: 0;
+    color: var(--mint);
+    font-size: 8.5pt;
+  }
+
+  h1 {
+    margin: 0.02in 0 0;
+    font-size: 24pt;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .tagline {
+    margin: 0.03in 0 0.06in;
+    color: var(--muted);
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.18in;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 8.5pt;
+  }
+
+  .contacts a {
+    color: var(--mint);
+  }
+
+  section {
+    margin-top: 0.16in;
+  }
+
+  h2 {
+    margin: 0 0 0.06in;
+    font-size: 10.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .caret {
+    color: var(--mint);
+    font-family: var(--font-mono);
+  }
+
+  .entry + .entry {
+    margin-top: 0.08in;
+  }
+
+  .entry p {
+    margin: 0;
+  }
+
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.2in;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 10pt;
+  }
+
+  h3 a {
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .org {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .meta {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 8pt;
+  }
+
+  .bullets {
+    margin: 0.03in 0 0;
+    padding-left: 0.18in;
+  }
+
+  .bullets li::marker {
+    color: var(--mint);
+  }
+
+  .skills {
+    margin: 0;
+  }
+
+  .skills div {
+    display: flex;
+    gap: 0.1in;
+  }
+
+  .skills div + div {
+    margin-top: 0.02in;
+  }
+
+  dt {
+    flex: 0 0 1.1in;
+    font-weight: 600;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .cert {
+    font-size: 8pt;
+  }
+
+  .cert.earned {
+    color: var(--mint);
+  }
+
+  .cert.in-progress {
+    color: var(--amber);
+  }
+</style>
