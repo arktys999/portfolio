@@ -32,6 +32,10 @@ _Avoid_: Projects Page, archive, resource page, all projects
 The dedicated page for one Project, holding its full write-up.
 _Avoid_: Case study, detail page, overview page, post
 
+**Launch**:
+The moment the site becomes publicly reachable at arktys.dev, after its placeholder content has been replaced. Before Launch the site exists only on the owner's machine.
+_Avoid_: Go live, deploy, release, publish
+
 ### Work
 
 **Project**:
