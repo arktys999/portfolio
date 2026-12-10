@@ -2,7 +2,6 @@
 title: 'Sample: Segmented Home Lab Network'
 category: security
 status: in-progress
-featured: 1
 date: 2026-09-01
 tags: [pfSense, VLANs, Proxmox]
 cover: ./assets/cover.svg

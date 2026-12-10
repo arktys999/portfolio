@@ -2,7 +2,6 @@
 title: 'Sample: 2D Platformer Jam Game'
 category: game-dev
 status: completed
-featured: 2
 date: 2026-04-15
 reflectionTeaser: 'Placeholder: what building this game taught you, in one sentence.'
 tags: [Godot, GDScript]
