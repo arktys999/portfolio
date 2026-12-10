@@ -9,7 +9,7 @@ export const site = {
   // Your Handle: your account name elsewhere, shown as @arktys999 in About.
   handle: 'arktys999',
   // Typed out after `$ whoami` in the intro.
-  tagline: 'cybersecurity student · home lab tinkerer · game dev · photographer',
+  tagline: 'cybersecurity student · home lab tinkerer · IT support · photographer',
   intro:
     'Cybersecurity student at Clark College building home labs, games, and more! Currently looking for security internships.',
   // One line under the heading on the Project Index (the "Projects" page).
@@ -44,6 +44,6 @@ export const about = {
 
 // Profile Links (see GLOSSARY.md): your accounts elsewhere, shown once in the footer.
 export const profileLinks = [
-  { label: 'github', url: '#' }, // TODO
-  { label: 'linkedin', url: '#' }
+  { label: 'github', url: 'https://github.com/arktys999' }, // TODO
+  { label: 'linkedin', url: 'https://www.linkedin.com/in/brady-gallagher-a64379389' }
 ];
