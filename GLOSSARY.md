@@ -18,6 +18,10 @@ _Avoid_: Nickname, alias, username
 The owner's account name on other platforms, "arktys999", written with an @. Shown once, alongside the owner's Name in the About section.
 _Avoid_: Username, tag, gamertag
 
+**Résumé**:
+The owner's one-page summary of their experience, education and skills, styled to match the site. It comes in two versions: the **Public Résumé**, offered for download on the site, which leaves out the owner's phone number and street address; and the **Full Résumé**, which includes them and is only ever sent directly to an employer, never published.
+_Avoid_: CV, resume (unaccented), private résumé
+
 ### Site
 
 **Home Page**:
