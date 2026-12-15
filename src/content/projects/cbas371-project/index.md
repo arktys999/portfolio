@@ -8,9 +8,6 @@ reflectionTeaser: 'A real project for a course final. Investigates WPA2 handshak
 tags: [hashcat, aircrack-ng, wireless security]
 cover: ./assets/cover.svg
 coverAlt: 'Diagram of the WPA2 four-way handshake between an access point and a client, with the captured second message highlighted'
-links:
-  - label: write-up
-    url: '#'
 ---
 
 ![Diagram of the WPA2 four-way handshake between an access point and a client, with the captured second message highlighted](./assets/cover.svg)
