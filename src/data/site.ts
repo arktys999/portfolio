@@ -13,10 +13,10 @@ export const site = {
   intro:
     'Cybersecurity student at Clark College building home labs, games, and more! Currently looking for security internships.',
   // One line under the heading on the Project Index (the "Projects" page).
-  projectIndexIntro: "TODO: e.g. Everything I've built, broken and photographed.",
+  projectIndexIntro: "Everything I've built, broken and photographed. Check out the different tabs for different types of projects!",
   email: 'hello@arktys.dev',
   // Shown above your email in the contact section.
-  availability: 'Open to internships and entry-level security roles.',
+  availability: 'Open to IT positions, internships and entry-level security roles.',
   // Put the public version of your résumé (no phone or street address) at public/resume.pdf
   resume: '/resume.pdf',
 };
@@ -29,7 +29,7 @@ export const about = {
   skills: [
     { group: 'Security', items: ['Network segmentation', 'Log analysis', 'Linux hardening'] },
     { group: 'Tools', items: ['Wireshark', 'Nmap', 'pfSense', 'Proxmox'] },
-    { group: 'Code', items: ['Python', 'Java', 'C', "Agentic Coding"] },
+    { group: 'Code', items: ['Python', 'Java', "Agentic Coding"] },
   ],
   certifications: [
     { name: 'CompTIA A+', status: 'earned' as const },
@@ -44,6 +44,6 @@ export const about = {
 
 // Profile Links (see GLOSSARY.md): your accounts elsewhere, shown once in the footer.
 export const profileLinks = [
-  { label: 'github', url: 'https://github.com/arktys999' }, // TODO
+  { label: 'github', url: 'https://github.com/arktys999' },
   { label: 'linkedin', url: 'https://www.linkedin.com/in/brady-gallagher-a64379389' }
 ];
